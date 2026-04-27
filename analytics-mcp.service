@@ -1,0 +1,14 @@
+[Unit]
+Description=Sales Analytics MCP Server
+After=postgresql.service
+
+[Service]
+Type=simple
+User=www-data
+WorkingDirectory=/opt/analytics-mcp
+EnvironmentFile=/opt/analytics-mcp/.env
+ExecStart=/opt/analytics-mcp/venv/bin/python3 server.py
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
